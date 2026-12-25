@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1746a2">
+<title>SEGC | فضاء الطالب</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#17233c}
+header{background:#1746a2;color:white;padding:25px 20px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:30px}
+header p{margin-bottom:0;color:#dce7ff}
+main{padding:18px;max-width:700px;margin:auto}
+.welcome{background:white;padding:20px;border-radius:16px;margin-top:18px}
+h2{font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:white;padding:20px 10px;border-radius:15px;text-align:center;box-shadow:0 2px 8px #00000008}
+.item span{font-size:28px}
+.item h3{font-size:15px;margin:10px 0 0}
+.item p{font-size:12px;color:#68758b}
+a{text-decoration:none;color:inherit}
+footer{text-align:center;padding:25px;color:#78849a;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>SEGC</h1>
+<p>فضاؤك الجامعي للعلوم الاقتصادية والتجارية وعلوم التسيير</p>
+</header>
+<main>
+<div class="welcome">
+<h2>مرحباً بك في SEGC</h2>
+<p>كل ما تحتاجه في مسارك الجامعي في مكان واحد.</p>
+</div>
+
+<h2>فضاء الدراسة</h2>
+<div class="grid">
+<a href="#"><div class="item"><span>📚</span><h3>الدروس والملخصات</h3><p>موارد دراسية منظمة</p></div></a>
+<a href="#"><div class="item"><span>📝</span><h3>التمارين والحلول</h3><p>تدرب واختبر معلوماتك</p></div></a>
+<a href="#"><div class="item"><span>📋</span><h3>الامتحانات السابقة</h3><p>استعد للامتحانات</p></div></a>
+<a href="#"><div class="item"><span>🎯</span><h3>اختبارات QCM</h3><p>اختبر مستواك</p></div></a>
+<a href="#"><div class="item"><span>📊</span><h3>المواد الجامعية</h3><p>اقتصاد وتسيير وتسويق</p></div></a>
+<a href="#"><div class="item"><span>🤖</span><h3>المساعد الذكي</h3><p>مساعدة في التعلم</p></div></a>
+</div>
+
+<div class="welcome">
+<h2>هدفنا</h2>
+<p>تسهيل التعلم الجامعي وتوفير بيئة رقمية تساعد الطلبة على النجاح والتفوق.</p>
+</div>
+</main>
+<footer>SEGC © 2026 - جميع الحقوق محفوظة</footer>
+</body>
+</html>
