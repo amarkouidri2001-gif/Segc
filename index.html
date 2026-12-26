@@ -1,54 +1,595 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1746a2">
-<title>SEGC | فضاء الطالب</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#17233c}
-header{background:#1746a2;color:white;padding:25px 20px;border-radius:0 0 25px 25px}
-header h1{margin:0;font-size:30px}
-header p{margin-bottom:0;color:#dce7ff}
-main{padding:18px;max-width:700px;margin:auto}
-.welcome{background:white;padding:20px;border-radius:16px;margin-top:18px}
-h2{font-size:19px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{background:white;padding:20px 10px;border-radius:15px;text-align:center;box-shadow:0 2px 8px #00000008}
-.item span{font-size:28px}
-.item h3{font-size:15px;margin:10px 0 0}
-.item p{font-size:12px;color:#68758b}
-a{text-decoration:none;color:inherit}
-footer{text-align:center;padding:25px;color:#78849a;font-size:12px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1948a4">
+  <meta name="description" content="SEGC فضاء الطالب — تطبيق ويب تعليمي لطلبة العلوم الاقتصادية والتجارية وعلوم التسيير (L1، L2، L3): دروس وملخصات مع دعم ملفات PDF، تمارين وحلول وامتحانات سابقة، واختبارات QCM تفاعلية مع تصحيح فوري.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SEGC">
+  <title>SEGC | فضاء الطالب للعلوم الاقتصادية والتجارية وعلوم التسيير</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<header>
-<h1>SEGC</h1>
-<p>فضاؤك الجامعي للعلوم الاقتصادية والتجارية وعلوم التسيير</p>
-</header>
-<main>
-<div class="welcome">
-<h2>مرحباً بك في SEGC</h2>
-<p>كل ما تحتاجه في مسارك الجامعي في مكان واحد.</p>
-</div>
+  <div id="offline-banner" class="offline-banner" hidden>
+    أنت تتصفح التطبيق بدون اتصال بالإنترنت — الدروس، التمارين، الاختبارات، وملفات PDF المحفوظة متاحة بالكامل.
+  </div>
 
-<h2>فضاء الدراسة</h2>
-<div class="grid">
-<a href="#"><div class="item"><span>📚</span><h3>الدروس والملخصات</h3><p>موارد دراسية منظمة</p></div></a>
-<a href="#"><div class="item"><span>📝</span><h3>التمارين والحلول</h3><p>تدرب واختبر معلوماتك</p></div></a>
-<a href="#"><div class="item"><span>📋</span><h3>الامتحانات السابقة</h3><p>استعد للامتحانات</p></div></a>
-<a href="#"><div class="item"><span>🎯</span><h3>اختبارات QCM</h3><p>اختبر مستواك</p></div></a>
-<a href="#"><div class="item"><span>📊</span><h3>المواد الجامعية</h3><p>اقتصاد وتسيير وتسويق</p></div></a>
-<a href="#"><div class="item"><span>🤖</span><h3>المساعد الذكي</h3><p>مساعدة في التعلم</p></div></a>
-</div>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="القائمة الرئيسية">
+      <div class="sidebar-brand">
+        <img src="./icons/icon-192.png" alt="شعار SEGC" class="brand-icon" width="42" height="42">
+        <div class="brand-meta">
+          <span class="brand-name">SEGC</span>
+          <span class="brand-sub">فضاء الطالب الجامعي</span>
+        </div>
+      </div>
 
-<div class="welcome">
-<h2>هدفنا</h2>
-<p>تسهيل التعلم الجامعي وتوفير بيئة رقمية تساعد الطلبة على النجاح والتفوق.</p>
-</div>
-</main>
-<footer>SEGC © 2026 - جميع الحقوق محفوظة</footer>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button type="button" class="side-nav-item active" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+          <span>الرئيسية</span>
+        </button>
+        <button type="button" class="side-nav-item" data-nav="lessons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>الدروس والملخصات</span>
+        </button>
+        <button type="button" class="side-nav-item" data-nav="practice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+          <span>التمارين والامتحانات</span>
+        </button>
+        <button type="button" class="side-nav-item" data-nav="quiz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>اختبارات QCM</span>
+        </button>
+        <button type="button" class="side-nav-item" data-nav="saved">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>المفضلة وملفاتي</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer" id="sidebar-progress-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="color:var(--ink);">تقدمك الدراسي</strong>
+          <span id="sidebar-progress-pct" class="badge">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="sidebar-progress-bar" class="progress-fill" style="width:0%"></div>
+        </div>
+        <p id="sidebar-progress-text" style="margin-top:8px;font-size:12px;">ابدأ بقراءة أول درس أو حل اختبار QCM</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="content-column">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <img src="./icons/icon-192.png" alt="شعار SEGC" class="brand-icon" width="38" height="38">
+          <div class="brand-meta">
+            <span class="brand-name">SEGC</span>
+            <span class="brand-sub">فضاء الطالب</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="install-app-btn" class="install-btn" hidden aria-label="تثبيت التطبيق على جهازك">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>تثبيت</span>
+          </button>
+          <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي">
+            <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button type="button" id="open-upload-top-btn" class="icon-btn" aria-label="إضافة ملف PDF" title="رفع ملف PDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <!-- ================= HOME VIEW ================= -->
+        <section id="view-home" class="view-section active" aria-label="الصفحة الرئيسية">
+          <div class="hero-card">
+            <div class="hero-top">
+              <div>
+                <h1>فضاؤك الجامعي SEGC</h1>
+                <p class="hero-subtitle">دروس وملخصات منظمة مع ملفات PDF، تمارين وامتحانات سابقة مع الحلول النموذجية، واختبارات QCM تفاعلية لطلبة العلوم الاقتصادية والتجارية وعلوم التسيير.</p>
+              </div>
+            </div>
+
+            <div class="hero-controls">
+              <div class="level-pills" role="group" aria-label="اختيار السنة الدراسية" id="home-level-pills">
+                <button type="button" class="level-pill active" data-level="ALL">الكل</button>
+                <button type="button" class="level-pill" data-level="L1">L1</button>
+                <button type="button" class="level-pill" data-level="L2">L2</button>
+                <button type="button" class="level-pill" data-level="L3">L3</button>
+              </div>
+
+              <form class="search-wrap hero-search" id="home-search-form" role="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="home-search-input" class="search-input" placeholder="ابحث عن درس، مادة، تمرين أو امتحان...">
+              </form>
+            </div>
+          </div>
+
+          <!-- Progress Stats -->
+          <div class="stats-strip" id="home-stats">
+            <div class="stat-card">
+              <span class="stat-label">الدروس المكتملة</span>
+              <span class="stat-value" id="stat-lessons">0 / 0</span>
+              <div class="progress-track"><div class="progress-fill" id="stat-lessons-bar" style="width:0%"></div></div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">التمارين والامتحانات</span>
+              <span class="stat-value" id="stat-practice">0</span>
+              <span class="stat-hint" id="stat-practice-hint">تم الاطلاع والمراجعة</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">متوسط اختبارات QCM</span>
+              <span class="stat-value" id="stat-quiz-avg">—</span>
+              <span class="stat-hint" id="stat-quiz-count">لم تبدأ اختباراً بعد</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">المفضلة وملفات PDF</span>
+              <span class="stat-value" id="stat-saved">0</span>
+              <span class="stat-hint" id="stat-pdf-count">0 ملف PDF مرفوع</span>
+            </div>
+          </div>
+
+          <!-- Core 3 Hubs -->
+          <div class="section-head">
+            <div>
+              <h2>مسارات المراجعة</h2>
+              <p>اختر القسم للوصول المباشر إلى المحتوى المنظم</p>
+            </div>
+          </div>
+          <div class="hub-grid">
+            <button type="button" class="hub-card" data-nav="lessons">
+              <div class="hub-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </div>
+              <div class="hub-body">
+                <h3>الدروس والملخصات</h3>
+                <p>شروحات مركّزة وقوانين جاهزة للمراجعة مع إمكانية إضافة وعرض ملفات PDF وحفظ ملاحظاتك الخاصة.</p>
+                <span class="hub-meta" id="hub-lessons-meta">عرض المحتوى ←</span>
+              </div>
+            </button>
+
+            <button type="button" class="hub-card" data-nav="practice">
+              <div class="hub-icon is-success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+              </div>
+              <div class="hub-body">
+                <h3>التمارين والامتحانات</h3>
+                <p>سلاسل تمارين تطبيقية ومواضيع امتحانات سابقة مع حلول نموذجية مفصّلة قابلة للإظهار والإخفاء.</p>
+                <span class="hub-meta" id="hub-practice-meta">عرض المواضيع ←</span>
+              </div>
+            </button>
+
+            <button type="button" class="hub-card" data-nav="quiz">
+              <div class="hub-icon is-warning">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <div class="hub-body">
+                <h3>اختبارات QCM تفاعلية</h3>
+                <p>أسئلة اختيار من متعدد مع تصحيح فوري، شرح الإجابة، مؤقت اختياري، وتنقيط على 20 مع إعادة الأخطاء.</p>
+                <span class="hub-meta" id="hub-quiz-meta">ابدأ الاختبار ←</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Search Results Preview on Home (shown only when searching on home) -->
+          <div id="home-search-results" hidden style="margin-bottom:24px;">
+            <div class="section-head">
+              <h2>نتائج البحث</h2>
+              <button type="button" id="home-search-clear-btn" class="btn btn-secondary btn-sm">مسح البحث</button>
+            </div>
+            <div id="home-search-list" class="cards-grid"></div>
+          </div>
+
+          <!-- Subjects Overview -->
+          <div class="section-head">
+            <div>
+              <h2>المواد الجامعية</h2>
+              <p id="home-subjects-subtitle">تصفح المواد حسب السنة الدراسية المختارة</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="home-add-pdf-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              إضافة PDF
+            </button>
+          </div>
+          <div class="subject-grid" id="home-subjects-grid"></div>
+
+          <footer class="app-footer">
+            SEGC © 2026 — فضاؤك الجامعي للعلوم الاقتصادية والتجارية وعلوم التسيير. يعمل دون إنترنت وتحفظ بياناتك محلياً على جهازك.
+          </footer>
+        </section>
+
+        <!-- ================= LESSONS VIEW ================= -->
+        <section id="view-lessons" class="view-section" aria-label="الدروس والملخصات">
+          <div class="page-header">
+            <div>
+              <h2>الدروس والملخصات</h2>
+              <p>تصفح الدروس الجاهزة أو أضف ملفات PDF الخاصة بك لقراءتها والاحتفاظ بها دون إنترنت</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="lessons-upload-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              إضافة ملف PDF
+            </button>
+          </div>
+
+          <div class="filter-panel">
+            <div class="filter-row">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="lessons-search" class="search-input" placeholder="ابحث بعنوان الدرس أو المادة أو المحتوى...">
+              </div>
+              <select id="lessons-level" class="select-control" aria-label="السنة الدراسية">
+                <option value="ALL">كل السنوات (L1 - L3)</option>
+                <option value="L1">السنة الأولى (L1)</option>
+                <option value="L2">السنة الثانية (L2)</option>
+                <option value="L3">السنة الثالثة (L3)</option>
+              </select>
+              <select id="lessons-semester" class="select-control" aria-label="السداسي">
+                <option value="ALL">كل السداسيات</option>
+                <option value="S1">السداسي الأول</option>
+                <option value="S2">السداسي الثاني</option>
+              </select>
+              <select id="lessons-subject" class="select-control" aria-label="المادة">
+                <option value="ALL">كل المواد</option>
+              </select>
+            </div>
+            <div class="chip-bar" id="lessons-type-chips">
+              <button type="button" class="chip active" data-type="ALL">الكل</button>
+              <button type="button" class="chip" data-type="درس">دروس</button>
+              <button type="button" class="chip" data-type="ملخص">ملخصات</button>
+              <button type="button" class="chip" data-type="PDF">ملفات PDF المرفوعة</button>
+              <button type="button" class="chip" data-type="COMPLETED">المكتملة فقط</button>
+              <button type="button" class="chip" data-type="BOOKMARKED">المفضلة</button>
+            </div>
+          </div>
+
+          <div class="section-head" style="margin-bottom:12px;">
+            <span id="lessons-count-label" style="font-size:13.5px;color:var(--ink-secondary);font-weight:600;"></span>
+            <button type="button" id="lessons-reset-btn" class="btn btn-secondary btn-sm" hidden>إعادة ضبط التصفية</button>
+          </div>
+
+          <div id="lessons-grid" class="cards-grid"></div>
+        </section>
+
+        <!-- ================= PRACTICE VIEW (EXERCISES & EXAMS) ================= -->
+        <section id="view-practice" class="view-section" aria-label="التمارين والامتحانات السابقة">
+          <div class="page-header">
+            <div>
+              <h2>التمارين والامتحانات السابقة</h2>
+              <p>تدرب على سلاسل التمارين ومواضيع الامتحانات مع الحلول النموذجية المفصّلة</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="practice-upload-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              رفع موضوع PDF
+            </button>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div class="segmented" role="tablist" aria-label="نوع المحتوى">
+              <button type="button" role="tab" aria-selected="true" class="seg-btn active" data-practice-tab="exercise">التمارين والحلول</button>
+              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-practice-tab="exam">الامتحانات السابقة</button>
+              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-practice-tab="pdf">ملفات PDF المرفوعة</button>
+            </div>
+          </div>
+
+          <div class="filter-panel">
+            <div class="filter-row">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="practice-search" class="search-input" placeholder="ابحث عن تمرين، امتحان، سنة أو مادة...">
+              </div>
+              <select id="practice-level" class="select-control" aria-label="السنة الدراسية">
+                <option value="ALL">كل السنوات (L1 - L3)</option>
+                <option value="L1">السنة الأولى (L1)</option>
+                <option value="L2">السنة الثانية (L2)</option>
+                <option value="L3">السنة الثالثة (L3)</option>
+              </select>
+              <select id="practice-subject" class="select-control" aria-label="المادة">
+                <option value="ALL">كل المواد</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="practice-count-label" style="font-size:13.5px;color:var(--ink-secondary);font-weight:600;margin-bottom:12px;"></div>
+          <div id="practice-list" class="practice-list"></div>
+        </section>
+
+        <!-- ================= QUIZ VIEW (QCM) ================= -->
+        <section id="view-quiz" class="view-section" aria-label="اختبارات QCM التفاعلية">
+          <div id="quiz-lobby">
+            <div class="page-header">
+              <div>
+                <h2>اختبارات QCM تفاعلية</h2>
+                <p>اختبر مستواك بتصحيح فوري وشرح مفصّل لكل إجابة وتنقيط وفق السلم الجامعي (/20)</p>
+              </div>
+            </div>
+
+            <div class="quiz-setup-card">
+              <h3 style="font-size:17.5px;font-weight:800;">إعداد اختبار مخصص</h3>
+              <p style="font-size:13.5px;color:var(--ink-secondary);margin-top:4px;">اختر السنة والمادة وعدد الأسئلة لبدء مراجعة مركزة</p>
+              <div class="quiz-setup-grid">
+                <div class="field-group">
+                  <label for="quiz-level">السنة الدراسية</label>
+                  <select id="quiz-level" class="select-control">
+                    <option value="ALL">كل السنوات (مراجعة شاملة)</option>
+                    <option value="L1">السنة الأولى (L1)</option>
+                    <option value="L2">السنة الثانية (L2)</option>
+                    <option value="L3">السنة الثالثة (L3)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="quiz-subject">المادة</label>
+                  <select id="quiz-subject" class="select-control">
+                    <option value="ALL">كل المواد</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="quiz-count">عدد الأسئلة</label>
+                  <select id="quiz-count" class="select-control">
+                    <option value="5">5 أسئلة (سريع)</option>
+                    <option value="10" selected>10 أسئلة (قياسي)</option>
+                    <option value="15">15 سؤالاً (مكثف)</option>
+                    <option value="999">جميع الأسئلة المتاحة</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="quiz-timer-mode">المؤقت الزمني</label>
+                  <select id="quiz-timer-mode" class="select-control">
+                    <option value="0">بدون مؤقت</option>
+                    <option value="30">30 ثانية لكل سؤال</option>
+                    <option value="60">دقيقة لكل سؤال</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;">
+                <span id="quiz-available-note" style="font-size:13px;color:var(--ink-secondary);font-weight:600;"></span>
+                <button type="button" id="start-custom-quiz-btn" class="btn btn-primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  ابدأ الاختبار الآن
+                </button>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h2>اختبارات جاهزة حسب المادة</h2>
+            </div>
+            <div id="quiz-decks-grid" class="quiz-decks-grid"></div>
+
+            <div id="quiz-history-section" hidden>
+              <div class="section-head">
+                <h2>سجل آخر النتائج</h2>
+                <button type="button" id="clear-quiz-history-btn" class="btn btn-secondary btn-sm">مسح السجل</button>
+              </div>
+              <div id="quiz-history-list" class="history-list"></div>
+            </div>
+          </div>
+
+          <div id="quiz-active" hidden></div>
+          <div id="quiz-results" hidden></div>
+        </section>
+
+        <!-- ================= SAVED / BOOKMARKS VIEW ================= -->
+        <section id="view-saved" class="view-section" aria-label="المفضلة وملفاتي">
+          <div class="page-header">
+            <div>
+              <h2>المفضلة وملفاتي المحفوظة</h2>
+              <p>جميع العناصر المفضلة، ملفات PDF المرفوعة محلياً، وملاحظاتك الدراسية</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="saved-upload-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              إضافة PDF
+            </button>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div class="segmented" role="tablist">
+              <button type="button" class="seg-btn active" data-saved-tab="bookmarks">المفضلة</button>
+              <button type="button" class="seg-btn" data-saved-tab="pdfs">ملفات PDF</button>
+              <button type="button" class="seg-btn" data-saved-tab="notes">ملاحظاتي</button>
+            </div>
+          </div>
+
+          <div id="saved-content-list" class="cards-grid"></div>
+
+          <div class="settings-card">
+            <h3 style="font-size:16px;font-weight:800;">إدارة البيانات والنسخ الاحتياطي</h3>
+            <p style="font-size:13.5px;color:var(--ink-secondary);">جميع بياناتك وتقدمك محفوظة محلياً على هذا المتصفح. يمكنك تصدير نسخة احتياطية من تقدمك وملاحظاتك ومفضلتك (ملفات PDF محفوظة في قاعدة IndexedDB على نفس الجهاز).</p>
+            <div class="settings-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="export-data-btn">تصدير نسخة احتياطية (JSON)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="import-data-btn">استيراد نسخة احتياطية</button>
+              <input type="file" id="import-data-input" accept=".json,application/json" hidden>
+              <button type="button" class="btn btn-danger-soft btn-sm" id="reset-progress-btn">مسح التقدم المحلي</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="التنقل السفلي" id="bottom-nav">
+    <button type="button" class="nav-item active" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button type="button" class="nav-item" data-nav="lessons">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>الدروس</span>
+    </button>
+    <button type="button" class="nav-item" data-nav="practice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+      <span>التمارين</span>
+    </button>
+    <button type="button" class="nav-item" data-nav="quiz">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>QCM</span>
+    </button>
+    <button type="button" class="nav-item" data-nav="saved">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>المفضلة</span>
+    </button>
+  </nav>
+
+  <!-- Lesson Reader Modal -->
+  <div id="reader-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <div id="reader-badges" class="resource-badges" style="margin-bottom:6px;"></div>
+          <h3 id="reader-title">عنوان الدرس</h3>
+        </div>
+        <div class="modal-head-actions">
+          <button type="button" id="reader-font-dec" class="icon-btn" title="تصغير الخط" aria-label="تصغير الخط" style="width:34px;height:34px;font-weight:800;font-size:12px;">A-</button>
+          <button type="button" id="reader-font-inc" class="icon-btn" title="تكبير الخط" aria-label="تكبير الخط" style="width:34px;height:34px;font-weight:800;font-size:14px;">A+</button>
+          <button type="button" id="reader-print-btn" class="icon-btn" title="طباعة" aria-label="طباعة الدرس" style="width:34px;height:34px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </button>
+          <button type="button" data-close-modal="reader-modal" class="icon-btn" title="إغلاق" aria-label="إغلاق القارئ" style="width:34px;height:34px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <article id="reader-article" class="lesson-article"></article>
+
+        <div class="notes-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <label for="reader-note-input" style="font-weight:800;font-size:14.5px;">ملاحظاتي الشخصية على هذا الدرس</label>
+            <span id="reader-note-status" style="font-size:12px;color:var(--success);font-weight:600;"></span>
+          </div>
+          <textarea id="reader-note-input" class="textarea-control" placeholder="اكتب ملاحظاتك، أسئلة تحتاج مراجعتها، أو نقاطاً مهمة للامتحان... (تُحفظ تلقائياً)"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="reader-complete-btn" class="btn btn-primary btn-sm">تحديد كمكتمل</button>
+          <button type="button" id="reader-bookmark-btn" class="btn btn-secondary btn-sm">حفظ في المفضلة</button>
+        </div>
+        <button type="button" id="reader-related-quiz-btn" class="btn btn-soft btn-sm">اختبار QCM في هذه المادة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload PDF Modal -->
+  <div id="upload-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title" hidden>
+    <div class="modal-panel modal-narrow">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <h3 id="upload-modal-title">إضافة ملف PDF إلى مكتبتك</h3>
+          <p style="font-size:12.5px;color:var(--ink-secondary);margin-top:2px;">يُحفظ الملف محلياً على جهازك لفتحه لاحقاً حتى بدون إنترنت</p>
+        </div>
+        <button type="button" data-close-modal="upload-modal" class="icon-btn" aria-label="إغلاق" style="width:34px;height:34px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="upload-pdf-form" class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
+        <label class="file-dropzone" id="pdf-dropzone" for="pdf-file-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:34px;height:34px;color:var(--primary-text);margin:0 auto 8px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+          <div style="font-weight:700;font-size:14.5px;" id="pdf-file-label">اضغط لاختيار ملف PDF أو اسحبه هنا</div>
+          <div style="font-size:12px;color:var(--ink-muted);margin-top:4px;">الحد الموصى به: حتى 25 ميجابايت</div>
+          <input type="file" id="pdf-file-input" accept=".pdf,application/pdf" required>
+        </label>
+
+        <div class="field-group">
+          <label for="pdf-title-input">عنوان الملف</label>
+          <input type="text" id="pdf-title-input" class="input-control" placeholder="مثال: ملخص الاقتصاد الكلي — الفصل الأول" required>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field-group">
+            <label for="pdf-level-input">السنة الدراسية</label>
+            <select id="pdf-level-input" class="select-control">
+              <option value="L1">L1</option>
+              <option value="L2">L2</option>
+              <option value="L3">L3</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="pdf-semester-input">السداسي</label>
+            <select id="pdf-semester-input" class="select-control">
+              <option value="S1">السداسي الأول</option>
+              <option value="S2">السداسي الثاني</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field-group">
+            <label for="pdf-category-input">التصنيف</label>
+            <select id="pdf-category-input" class="select-control">
+              <option value="lesson">درس / ملخص</option>
+              <option value="exercise">سلسلة تمارين</option>
+              <option value="exam">امتحان سابق</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="pdf-subject-input">المادة</label>
+            <input type="text" id="pdf-subject-input" class="input-control" list="subjects-datalist" placeholder="مثال: المحاسبة المالية" required>
+            <datalist id="subjects-datalist"></datalist>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="pdf-desc-input">وصف مختصر (اختياري)</label>
+          <input type="text" id="pdf-desc-input" class="input-control" placeholder="ملاحظة عن محتوى الملف أو الأستاذ أو السنة">
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:6px;">
+          <button type="button" data-close-modal="upload-modal" class="btn btn-secondary">إلغاء</button>
+          <button type="submit" class="btn btn-primary" id="pdf-submit-btn">حفظ الملف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PDF Viewer Modal -->
+  <div id="pdf-viewer-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pdf-viewer-title" hidden>
+    <div class="modal-panel modal-pdf">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <h3 id="pdf-viewer-title">عرض ملف PDF</h3>
+          <span id="pdf-viewer-meta" style="font-size:12px;color:var(--ink-muted);"></span>
+        </div>
+        <div class="modal-head-actions">
+          <a id="pdf-open-newtab" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">فتح بنافذة</a>
+          <a id="pdf-download-link" href="#" download class="btn btn-soft btn-sm">تحميل</a>
+          <button type="button" data-close-modal="pdf-viewer-modal" class="icon-btn" aria-label="إغلاق" style="width:34px;height:34px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body no-pad">
+        <iframe id="pdf-viewer-frame" class="pdf-frame" title="عارض ملف PDF"></iframe>
+        <div style="padding:10px 16px;background:var(--surface-muted);border-top:1px solid var(--border);font-size:12.5px;color:var(--ink-secondary);text-align:center;">
+          إن لم يظهر الملف داخل المتصفح على هاتفك، اضغط على «فتح بنافذة» أو «تحميل» أعلاه.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./data.js"></script>
+  <script src="./storage.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>

@@ -1,0 +1,54 @@
+{
+  "name": "SEGC | فضاء الطالب للعلوم الاقتصادية والتجارية وعلوم التسيير",
+  "short_name": "SEGC",
+  "description": "تطبيق تعليمي متكامل لطلبة العلوم الاقتصادية والتجارية وعلوم التسيير: دروس وملخصات مع PDF، تمارين وامتحانات سابقة مع الحلول، واختبارات QCM تفاعلية لسنوات الليسانس L1 و L2 و L3.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1948a4",
+  "theme_color": "#1948a4",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "الدروس والملخصات",
+      "short_name": "الدروس",
+      "url": "./#lessons",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "التمارين والامتحانات",
+      "short_name": "الامتحانات",
+      "url": "./#practice",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "اختبارات QCM",
+      "short_name": "QCM",
+      "url": "./#quiz",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
